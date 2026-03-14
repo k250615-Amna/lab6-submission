@@ -1,7 +1,7 @@
 #include <iostream>
 using namespace std;
 
-
+//single inheritance lab task
 class shape{
 	protected:
 		int radius;
