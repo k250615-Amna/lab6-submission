@@ -1,15 +1,13 @@
 #include <iostream>
 using namespace std;
+//final
 
-// -------------------------
-// Base class: Person
-// -------------------------
 class Person {
-public: // public member
+public: 
     string name;
-protected: // protected member
+protected: 
     int age;
-private: // private member
+private: 
     int id;
 
 public:
@@ -20,7 +18,7 @@ public:
         cout << "Person constructor called" << endl;
     }
 
-    void showID() { // public method to access private member
+    void showID() { 
         cout << "ID: " << id << endl;
     }
 
@@ -29,9 +27,7 @@ public:
     }
 };
 
-// -------------------------
-// Single inheritance with virtual: Student inherits Person
-// -------------------------
+
 class Student : virtual public Person {
 protected:
     string grade;
@@ -46,9 +42,7 @@ public:
     }
 };
 
-// -------------------------
-// Single inheritance with virtual: Teacher inherits Person
-// -------------------------
+
 class Teacher : virtual public Person {
 protected:
     string subject;
@@ -63,9 +57,7 @@ public:
     }
 };
 
-// -------------------------
-// Diamond structure
-// -------------------------
+
 class Admin : virtual public Person {
 protected:
     string department;
@@ -92,7 +84,7 @@ public:
     }
 };
 
-// Diamond inheritance: SchoolHead inherits both Admin and Principal
+
 class SchoolHead : public Admin, public Principal {
 public:
     SchoolHead(string n, int a, int i, string dept, string lvl) 
@@ -107,10 +99,7 @@ public:
     }
 };
 
-// -------------------------
-// Multiple inheritance: TeachingAssistant inherits Student + Teacher
-// Virtual inheritance ensures only one Person object
-// -------------------------
+
 class TeachingAssistant : public Student, public Teacher {
 public:
     TeachingAssistant(string sn, int sa, int si, string sg,
@@ -126,30 +115,28 @@ public:
     }
 };
 
-// -------------------------
-// Main
-// -------------------------
+
 int main() {
     cout << "---- Creating a Student ----" << endl;
-    Student s1("Alice", 16, 101, "10th");
+    Student s1("Maleeha", 16, 101, "10th");
     s1.showStudent();
-    s1.showID(); // Access private member through public method
+    s1.showID(); 
     cout << endl;
 
     cout << "---- Creating a Teacher ----" << endl;
-    Teacher t1("Mr. Bob", 35, 201, "Math");
+    Teacher t1("Abeeha Sattar", 35, 201, "Math");
     t1.showTeacher();
     t1.showID();
     cout << endl;
 
     cout << "---- Creating School Head (Diamond) ----" << endl;
-    SchoolHead sh("Dr. Smith", 50, 301, "Administration", "High");
+    SchoolHead sh("Ms Kinza", 50, 301, "Administration", "High");
     sh.showHead();
     sh.showID();
     cout << endl;
 
     cout << "---- Creating Teaching Assistant (Multiple Inheritance) ----" << endl;
-    TeachingAssistant ta("Charlie", 20, 401, "12th", "Charlie", 22, 402, "Physics");
+    TeachingAssistant ta("Ahmed", 20, 401, "12th", "Charlie", 22, 402, "Physics");
     ta.showTA();
     cout << endl;
 
